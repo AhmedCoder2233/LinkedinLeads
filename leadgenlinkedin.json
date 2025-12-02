@@ -1,0 +1,1795 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "70255869-be47-413f-86c6-9f8646fe7fdd",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/buIWk2uOUzTmcLsuB/runs?token=APIFY_TOKEN",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchQueries\": [\n    \"b2b sales\"\n  ],\n  \"postedLimit\": \"24h\",\n  \"maxPosts\": 20,\n  \"startPage\": 1,\n  \"scrapeReactions\": false,\n  \"maxReactions\": 5,\n  \"scrapeComments\": false,\n  \"sortBy\": \"relevance\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "eeaed250-3577-4771-a112-3138d637361c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.apify.com/v2/datasets/{{ $json.data.defaultDatasetId }}/items?format=json&token=apify_api_Q2f80kn2MsCv3itOuO1hPk6WDu4zfc1qyEEB",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "3fbd6c2a-9844-4a20-b455-50ba00a2e781",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1z0CYAHIp6DLr7dIhCDJOO-o5jbhaUr83CxhfTjL-MLs",
+          "mode": "list",
+          "cachedResultName": "leadoflinkedin",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1z0CYAHIp6DLr7dIhCDJOO-o5jbhaUr83CxhfTjL-MLs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1z0CYAHIp6DLr7dIhCDJOO-o5jbhaUr83CxhfTjL-MLs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $json.author.name }}",
+            "content": "={{ $json.content }}",
+            "linkedinUrl": "={{ $json.linkedinUrl }}",
+            "info": "={{ $json.author.info }}",
+            "website": "={{ $json.author.website }}",
+            "postedAgoShort": "={{ $json.postedAt.postedAgoShort }}",
+            "ourQuery": "={{ $json.postedAt.date }}",
+            "dateofpost": "={{ $json.query.search }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "content",
+              "displayName": "content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedinUrl",
+              "displayName": "linkedinUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "info",
+              "displayName": "info",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "postedAgoShort",
+              "displayName": "postedAgoShort",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ourQuery",
+              "displayName": "ourQuery",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "dateofpost",
+              "displayName": "dateofpost",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        0
+      ],
+      "id": "c06dfed9-8116-4bbf-86f1-f002b1307f34",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "58EBHFGvQa2wZryc",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "HTTP Request1": [
+      {
+        "json": {
+          "type": "post",
+          "id": "7401632398423113728",
+          "linkedinUrl": "https://www.linkedin.com/posts/thomas-bell-212a83200_were-hiring-a-sales-director-allentown-activity-7401632398423113728-f9rb",
+          "content": "🚀 We’re Hiring a Sales Director – Allentown, PA\n\nWe’re looking for a results-driven sales leader to grow our regional business in B2B distribution of shipping, packaging, and industrial products.\n\nWho we’re looking for:\n ✔ Experienced B2B sales leaders in distribution, industrial supplies, logistics, or related fields\n ✔ Hands-on, energetic, and motivated by results\n ✔ Skilled in coaching teams and building lasting customer relationships\n ✔ Make a tangible impact in a business that supports operations nationwide\n\nIf you’re ready to take the next step in your sales career in industrial and packaging distribution, let’s connect!",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "thomas-bell-212a83200",
+            "type": "profile",
+            "name": "Thomas Bell",
+            "linkedinUrl": "https://www.linkedin.com/in/thomas-bell-212a83200?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAADNqlW4BL1BujLVos6mlynbS-sATnRGLVSE",
+            "info": "Senior Consultant | US Manufacturing Specialist",
+            "website": "https://calendly.com/tom-morgan-fleming/30min",
+            "websiteLabel": "Book an appointment",
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQFOEGPUzefi5g/profile-displayphoto-shrink_800_800/B4EZc7b9M7HsAc-/0/1749048874310?e=1766016000&v=beta&t=Ro1j_hLJzxndsVelqDJ7mV1TUDZhCOEWbgZouzoVm-A",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764686679464,
+            "date": "2025-12-02T14:44:39.464Z",
+            "postedAgoShort": "1h",
+            "postedAgoText": "1 hour ago • Edited • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/thomas-bell-212a83200_were-hiring-a-sales-director-allentown-activity-7401632398423113728-f9rb?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7401632398423113728",
+          "shareUrn": "urn:li:share:7401632397164761088",
+          "engagement": {
+            "likes": 2,
+            "comments": 0,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 2
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7400973380881125378",
+          "linkedinUrl": "https://www.linkedin.com/posts/ian-halliday-pegg-8819273_b2bmarketing-customerexperience-saas-activity-7400973381887557632-p6nD",
+          "content": "I have been collaborating with several companies to implement a B2C style process for B2B sales, known as consumerised B2B, as a strategy for enabling hyper-growth and scaling profitably. \n\nToday's B2B buyers expect the same seamless experience they receive from consumer brands. Long sales cycles and clunky processes are no longer acceptable.\n\nTo assist in this transformation, we have developed a Consumerised B2B Checklist designed to create a buyer journey that is intuitive, engaging, and self-service, mirroring the B2C experience. \n\nFrom awareness to advocacy, explore the key steps and support materials that can make a significant difference. \n\n#B2BMarketing #CustomerExperience #SaaS #Consumerisation #DigitalTransformation",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "ian-halliday-pegg-8819273",
+            "type": "profile",
+            "name": "Ian Halliday-Pegg",
+            "linkedinUrl": "https://www.linkedin.com/in/ian-halliday-pegg-8819273?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAACrsiEBnVrSBXZsyo1f4biCSnzcxECGl8g",
+            "info": "Chief Executive Officer / Chief Revenue Officer | Private Equity Leader | SaaS Growth Strategist | Revenue Optimization Expert. Domain experience: GRC, RegTech, Cyber Risk, Data & Analytics",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/C4D03AQEpfplGTl2JEA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1609847658204?e=1766016000&v=beta&t=UVAm9vfpQwiGW4Mw17ymEDsLFpx9aQyz8cndI7a6w6E",
+              "width": 450,
+              "height": 450,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764529557438,
+            "date": "2025-11-30T19:05:57.438Z",
+            "postedAgoShort": "1d",
+            "postedAgoText": "1 day ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "article": {
+            "title": "Consumerised B2B Checklist:  - How to Make Your Buyer Journey Feel Like B2C",
+            "subtitle": "Ian Halliday-Pegg",
+            "link": "https://www.linkedin.com/pulse/consumerised-b2b-checklist-how-make-your-buyer-feel-halliday-pegg-n1fue?trackingId=6BoP30QFSme18w4qWrJ9Rg%3D%3D",
+            "linkLabel": "Open article: Consumerised B2B Checklist:  - How to Make Your Buyer Journey Feel Like B2C by Ian Halliday-Pegg • 2 min read",
+            "description": "In today’s digital-first world, B2B buyers expect the same seamless, intuitive experience they get from consumer brands. Long sales cycles, clunky pro",
+            "image": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E12AQHDdKA4b2IAAA/article-cover_image-shrink_720_1280/B4EZrWZktoGcAI-/0/1764533620560?e=1766016000&v=beta&t=wJoITs0lHZnvEpK0GQ3Nu4boNAtxbHLZxwMxwQW-kiU",
+              "width": 1279,
+              "height": 720,
+              "expiresAt": 1766016000000
+            }
+          },
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/ian-halliday-pegg-8819273_b2bmarketing-customerexperience-saas-activity-7400973381887557632-p6nD?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7400973381887557632",
+          "shareUrn": "urn:li:ugcPost:7400973380881125378",
+          "engagement": {
+            "likes": 20,
+            "comments": 6,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 18
+              },
+              {
+                "type": "APPRECIATION",
+                "count": 1
+              },
+              {
+                "type": "EMPATHY",
+                "count": 1
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7399030154662027264",
+          "linkedinUrl": "https://www.linkedin.com/posts/tim-mcmillen_b2b-b2becommerce-ecommerce-activity-7399030155450454017-A-yd",
+          "content": "Most B2B eCommerce leaders I speak to are stuck on the same question...\n\nFix the foundations or launch more features.\n\nLast week I ran a poll on the biggest blockers to scaling B2B eCommerce.\n\nIf you lead Digital, eCommerce or IT in a B2B organisation, I’d love your perspective:\n\nWhat is the biggest blocker to scaling your B2B eCommerce channel in 2026?\n\n- Data and integration\n- Platform limitations\n- Internal alignment and change\n- Customer adoption\n\nThese are the same themes that came up repeatedly in our recent B2B eCommerce roundtable, especially when discussing why business cases stall and pilots fail to scale.\n\nThere is still time to get your views into the poll (just add a comment if your situation has nuance the options don’t capture)...\n\n#B2B #B2BeCommerce #eCommerce #DigitalTransformation",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "tim-mcmillen",
+            "type": "profile",
+            "name": "Tim McMillen",
+            "linkedinUrl": "https://www.linkedin.com/in/tim-mcmillen?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAAA7MbcBlkW_mepq71dflgBRvpJDM9zD2kw",
+            "info": "Improving customer experiences through insightful design and strategic technology choices | eCommerce Director at Candyspace",
+            "website": "https://meetings.hubspot.com/tim-mcmillen/intro-chat-with-tim-from-candyspace",
+            "websiteLabel": "Book an appointment",
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQEAi4xyNqgGJw/profile-displayphoto-shrink_800_800/B4EZTbE3RyHMAc-/0/1738842273290?e=1766016000&v=beta&t=8njpTXNpB9RdguqfiH7kCbc-N2m-SUK0oO6_1Kn3K0k",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764066256204,
+            "date": "2025-11-25T10:24:16.204Z",
+            "postedAgoShort": "1w",
+            "postedAgoText": "1 week ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "repostId": "7396804498641326080",
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/tim-mcmillen_b2b-b2becommerce-ecommerce-activity-7399030155450454017-A-yd?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7399030155450454017",
+          "shareUrn": "urn:li:ugcPost:7399030154662027264",
+          "engagement": {
+            "likes": 0,
+            "comments": 1,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": []
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7401612631138062336",
+          "linkedinUrl": "https://www.linkedin.com/posts/krishna-hurry-b0219853_what-tactics-are-working-in-sales-right-now-activity-7401612631905632258-sF-o",
+          "content": "B2B sales isn’t slowing down, it’s just shifting, and the teams winning are the ones using hyper-personalisation, real sector insight and the right channels for their buyers",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "krishna-hurry-b0219853",
+            "type": "profile",
+            "name": "Krishna Hurry",
+            "linkedinUrl": "https://www.linkedin.com/in/krishna-hurry-b0219853?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAAs9UTIBpBUq4f44eEJzY0lbSImuLBkDEfU",
+            "info": "Partnerships Manager",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQF2TXxjPdVJXQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1676293799431?e=1766016000&v=beta&t=zHM15H-U0DVqzvRZ3ilN8B2tVPkl_rc7XhZlcMxT4CE",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764681966576,
+            "date": "2025-12-02T13:26:06.576Z",
+            "postedAgoShort": "3h",
+            "postedAgoText": "3 hours ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "repostId": "7401175757768585216",
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/krishna-hurry-b0219853_what-tactics-are-working-in-sales-right-now-activity-7401612631905632258-sF-o?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7401612631905632258",
+          "shareUrn": "urn:li:ugcPost:7401612631138062336",
+          "engagement": {
+            "likes": 0,
+            "comments": 0,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": []
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7399732646227939328",
+          "linkedinUrl": "https://www.linkedin.com/posts/shomari-shomari-8262311b_the-hidden-advantage-in-b2b-sales-for-activity-7399732646227939328-B5vi",
+          "content": "🎯 The Hidden Advantage in B2B Sales\n\nFor some time now, I’ve come to appreciate that in B2B sales, a deal isn’t won by the pitch alone.\n\nIt often comes down to having someone inside who understands how decisions really get made   and helps you shape a solution that truly fits.\n\nYour coach.\nThey may not sign the contract, but they know the politics, the process, and the people that matter.\n\nThe real difference is this:\nA strong coach guides you, speaks for you, and keeps you ahead of challenges — and with one, deals move faster and land better.\n\nLesson learned:\n Find your coach early.\n Build trust.\n Equip them well.\n\nWith the right coach, you don’t just sell   you win.",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "shomari-shomari-8262311b",
+            "type": "profile",
+            "name": "Shomari Shomari",
+            "linkedinUrl": "https://www.linkedin.com/in/shomari-shomari-8262311b?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAAQghl4BmkJP5xa6Y4QZ-MZXMY2nKijxaD0",
+            "info": "Sales B2B & C2B I Fintech I Marketing I Super APPS I Automation I Integration I API",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/C4E03AQHK20VuLleVtw/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1572914908363?e=1766016000&v=beta&t=Vwqi9fxSgvkZwAlhyvQkbjxL98K99j4CEU7fbgAd1Uw",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764233743245,
+            "date": "2025-11-27T08:55:43.245Z",
+            "postedAgoShort": "5d",
+            "postedAgoText": "5 days ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/shomari-shomari-8262311b_the-hidden-advantage-in-b2b-sales-for-activity-7399732646227939328-B5vi?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7399732646227939328",
+          "shareUrn": "urn:li:share:7399732645485727744",
+          "engagement": {
+            "likes": 4,
+            "comments": 0,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 4
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7399730118837047296",
+          "linkedinUrl": "https://www.linkedin.com/posts/tonyod_b2bsales-b2bmarketing-sustainability-activity-7399730119512182784-pnYQ",
+          "content": "What’s Your Best Bet in B2B Sales and Marketing Today?\n\nIn B2B sales and marketing, time is your most limited resource. Where you place your bets matters.\n\nThe challenge? We work in uncertain markets. \n\nBut some signals are clear.\n\nBuyers are under pressure to cut waste, grow smart, and act on sustainability.\nThat means sellers and marketers must:\n- Build stronger business cases\n- Use AI and data to focus effort\n- Align with long-term trends that are not going away\n\nSustainability is one of them.\n \nFrom resource constraints to extreme weather to shifting customer demands, it is no longer optional.\n\nSo how do you respond without wasting time on the wrong bets?\n\nThat is what we explore in Cambium’s latest blog.\n\n Find out how to place smarter sales and marketing bets on sustainability.\n\n👉 What’s the Riskiest Bet in B2B Sales and Marketing Today?\n\n#B2BSales #B2BMarketing #Sustainability #SmartDecisions #SustainableGrowth",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "tonyod",
+            "type": "profile",
+            "name": "Tony O'Donnell",
+            "linkedinUrl": "https://www.linkedin.com/in/tonyod?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAAAF6jYBZACzuzrPi7D2v9prAD7HPViRCsQ",
+            "info": "Impact-Driven B2B Sales Leader (25+ Yrs Multi-Market) | Building Disruptive Direct/Partner/GTM Strategies to Commercialise Sustainable Tech Innovation in UK/IRE | Expert Coach for targeted, high-value execution & scale.",
+            "website": "https://calendly.com/todcambium/exploratory-discussion-with-cambium",
+            "websiteLabel": "Book an appointment",
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQFHYiS2mjp2xA/profile-displayphoto-crop_800_800/B4EZiniR4.HoAM-/0/1755157438480?e=1766016000&v=beta&t=OsxaalIHqPgqRw9jGUL20f8ktEpcX6iDnGMfyoZdIgU",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764233140668,
+            "date": "2025-11-27T08:45:40.668Z",
+            "postedAgoShort": "5d",
+            "postedAgoText": "5 days ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "repostId": "7399718682790354944",
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/tonyod_b2bsales-b2bmarketing-sustainability-activity-7399730119512182784-pnYQ?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7399730119512182784",
+          "shareUrn": "urn:li:ugcPost:7399730118837047296",
+          "engagement": {
+            "likes": 1,
+            "comments": 1,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 1
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7399799898436702208",
+          "linkedinUrl": "https://www.linkedin.com/posts/charliemoss19_b2b-sales-relationships-activity-7399799898436702208-wol7",
+          "content": "B2B isn’t just business; it’s people helping people succeed.\n \nIn B2B sales, trust beats tactics and partnerships last longer than pitches.\n\nThe best deals aren’t closed; they’re built through value, consistency, and genuine connection.\n\nEvery conversation is a chance to understand, solve, and grow together.\n\nBecause in the end, B2B is really about creating success stories, not just transactions.\n\n\n#B2B #Sales #Relationships #Trust #Growth #BusinessDevelopment",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "charliemoss19",
+            "type": "profile",
+            "name": "Charlie Moss",
+            "linkedinUrl": "https://www.linkedin.com/in/charliemoss19?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAENu6W4BdodVL_xPmbAUzgufSOvVxz4gCvY",
+            "info": "Business Development Manager @ Bubble Marketing",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQGfN-aZ3QJ5eg/profile-displayphoto-shrink_800_800/B4EZbTVSJJGcAk-/0/1747302294813?e=1766016000&v=beta&t=eddy_76wAJR2bleuNVQimOuSy4Q6mSyIfDz2kMY7YFw",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764249777421,
+            "date": "2025-11-27T13:22:57.421Z",
+            "postedAgoShort": "5d",
+            "postedAgoText": "5 days ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/charliemoss19_b2b-sales-relationships-activity-7399799898436702208-wol7?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7399799898436702208",
+          "shareUrn": "urn:li:share:7399799897190981632",
+          "engagement": {
+            "likes": 3,
+            "comments": 0,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 3
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7398766031240069120",
+          "linkedinUrl": "https://www.linkedin.com/posts/thebrooksgroup_b2b-sales-professionals-typically-sell-to-activity-7399439429293207552-wE6k",
+          "content": "B2B sales professionals typically sell to a buying group, not an individual—and buying groups have multiple stakeholders with different priorities. \n\nYou know a single prospect can make decisions much more easily than a crowd. When working with multiple roles, the seller’s biggest responsibility is driving consensus within the buying committee. \n\nResearch firm Gartner recently shared four main reasons working with buying groups is difficult:\n\n➡️ There are multiple points in the process where progress is delayed. \n➡️ Members have conflicting goals. \n➡️ Senior stakeholders create bottlenecks. \n➡️ Non-buying group members can overrule recommendations. \n\nThis issue of The Sales Leader's Edge unpacks these hurdles and shares advice to help your sellers overcome them.",
+          "contentAttributes": [],
+          "author": {
+            "universalName": "thebrooksgroup",
+            "publicIdentifier": null,
+            "type": "company",
+            "name": "The Brooks Group",
+            "linkedinUrl": "https://www.linkedin.com/company/thebrooksgroup/posts",
+            "info": "7,839 followers",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4D0BAQFywfkDmbofmw/company-logo_400_400/company-logo_400_400/0/1694101436246/thebrooksgroup_logo?e=1766016000&v=beta&t=k3Ec1i3jyGTZq150aESIUmtJuM40u626Txh2xbE5ppU",
+              "width": 400,
+              "height": 400,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764003284273,
+            "date": "2025-11-24T16:54:44.273Z",
+            "postedAgoShort": "6d",
+            "postedAgoText": "6 days ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "article": {
+            "title": "How to Sell to Multiple Stakeholders",
+            "subtitle": "The Brooks Group",
+            "link": "https://www.linkedin.com/pulse/how-sell-multiple-stakeholders-thebrooksgroup-yp16e?trackingId=2aZVqhhTSteEIf609gO9tw%3D%3D",
+            "linkLabel": "Open article: How to Sell to Multiple Stakeholders  by The Brooks Group • 4 min read",
+            "description": "Find out why working with B2B buying groups is so tough and get five tips to help your sales team navigate multiple stakeholders. B2B sales profession",
+            "image": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E12AQGgZvtqus2xxQ/article-cover_image-shrink_720_1280/B4EZqdauZhGUAI-/0/1763577621578?e=1766016000&v=beta&t=cvGvT8xELr9gxYi2dKsUerjwypxBFhBWPRTxZvU-91s",
+              "width": 1280,
+              "height": 719,
+              "expiresAt": 1766016000000
+            }
+          },
+          "newsletterUrl": "https://www.linkedin.com/newsletters/sales-leader-s-edge-7285056498638938113",
+          "newsletterTitle": "Sales Leader's Edge",
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/thebrooksgroup_b2b-sales-professionals-typically-sell-to-activity-7399439429293207552-wE6k?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7399439429293207552",
+          "shareUrn": "urn:li:ugcPost:7398766031240069120",
+          "engagement": {
+            "likes": 3,
+            "comments": 3,
+            "shares": 1,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 3
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7401625144416202753",
+          "linkedinUrl": "https://www.linkedin.com/posts/ezekielsimon_hiring-appointment-setters-closers-activity-7401625144416202753-cVLQ",
+          "content": "🚨🚨🚨 HIRING APPOINTMENT SETTERS & CLOSERS 🚨🚨🚨\n\nNiche: B2B Offers (Agencies and Coaching)\n\nSetters: $5K–$8K/month\nClosers: $10K–$20K/month\n\nRemote | Fast-growing offers | Performance-based\n\n\nWe’re looking for hungry, coachable sales reps who:\n • Have experience (or strong interest) in the online coaching/info product space\n • Can communicate clearly and build rapport fast\n • Are driven by performance and results\n\n\nComment “SETTER” or “CLOSER” to apply.",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "ezekielsimon",
+            "type": "profile",
+            "name": "Ezekiel Simon",
+            "linkedinUrl": "https://www.linkedin.com/in/ezekielsimon?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAACU0_sgBK4ZHulqWlQcgKV30jR76q1CtCXE",
+            "info": "Helping sales reps land vetted job offers in 7–14 days, no more guesswork or wasted time",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4D03AQFs2QpzvTyHcw/profile-displayphoto-shrink_800_800/B4DZb_96tXG8Ac-/0/1748051151571?e=1766016000&v=beta&t=iqosKMx1FwH908QGTjXTEiIeGOUkm0hHmRMq5nGrhhY",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764684949974,
+            "date": "2025-12-02T14:15:49.974Z",
+            "postedAgoShort": "2h",
+            "postedAgoText": "2 hours ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D22AQFLSMo6_pJkjA/feedshare-shrink_2048_1536/B4DZrfa2XlG4Ao-/0/1764684949126?e=1766016000&v=beta&t=Y2aV-mjIk5XogViOoGVCpXfwL0bffFM45bSsbHUsuYQ",
+              "width": 828,
+              "height": 441,
+              "expiresAt": 1766016000000
+            }
+          ],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/ezekielsimon_hiring-appointment-setters-closers-activity-7401625144416202753-cVLQ?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7401625144416202753",
+          "shareUrn": "urn:li:share:7401625143313100801",
+          "engagement": {
+            "likes": 4,
+            "comments": 6,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 4
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7399718924084355073",
+          "linkedinUrl": "https://www.linkedin.com/posts/tazburwaiss_do-ads-drive-b2b-sales-heres-why-ads-alone-activity-7399718924084355073-YRMd",
+          "content": "Do ads drive B2B sales?\n\nHere's why ads alone won't seal the deal.\n\nAds are great for introducing your company and building brand awareness.\n\nReminding the 95% of the market, who are not yet ready to buy, that you exist.\n\nHowever, what ads can't do is convince your prospects to believe in your perspective about their problem.\n\nAnd, ultimately, persuade them to choose your solution.\n\nThe key to conversion is your content, to help showcase your unique approach and expertise.\n\nWhat's your experience with B2B advertising?\n\nHave you found a winning combination between ads and content?",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "tazburwaiss",
+            "type": "profile",
+            "name": "Taz Burwaiss 🚀",
+            "linkedinUrl": "https://www.linkedin.com/in/tazburwaiss?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAASgzeEBKl-7HfqiQAgYl5XTIUByFyOfKLc",
+            "info": "Helping you get more attention, trust, & sales.",
+            "website": "https://meetings-eu1.hubspot.com/taz-b?uuid=3846b5a6-7a1f-486a-b5a5-8daa08d5f479",
+            "websiteLabel": "Book an appointment",
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQGWP_1zpmT8SQ/profile-displayphoto-shrink_800_800/B4EZbFgzHBHYAg-/0/1747070432070?e=1766016000&v=beta&t=L1ucQHrVafiohsdqr725AmB6nEV3BH02pAhYYoydSzU",
+              "width": 400,
+              "height": 400,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764230471631,
+            "date": "2025-11-27T08:01:11.631Z",
+            "postedAgoShort": "5d",
+            "postedAgoText": "5 days ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/tazburwaiss_do-ads-drive-b2b-sales-heres-why-ads-alone-activity-7399718924084355073-YRMd?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7399718924084355073",
+          "shareUrn": "urn:li:share:7399718923576967168",
+          "engagement": {
+            "likes": 48,
+            "comments": 20,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 42
+              },
+              {
+                "type": "EMPATHY",
+                "count": 3
+              },
+              {
+                "type": "INTEREST",
+                "count": 2
+              },
+              {
+                "type": "ENTERTAINMENT",
+                "count": 1
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7397234902813007874",
+          "linkedinUrl": "https://www.linkedin.com/posts/rachaelnicholsonseocopywriter_lol-activity-7397234902813007874-UzwE",
+          "content": "My ceiling collapsed last night. Here’s what it taught me about b2b sales…\n\nSometimes deals just fall through. No explanation. No reason. Just completely collapse, out of the blue. \n\nThat’s why you always need to be building pipeline.\n\nJ/k. My ceiling did actually collapse and I’m devastated, though. 😂🫠\n\n#lol",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "rachaelnicholsonseocopywriter",
+            "type": "profile",
+            "name": "Rachael Nicholson",
+            "linkedinUrl": "https://www.linkedin.com/in/rachaelnicholsonseocopywriter?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAABq4YpkBUPXGJ0nIWhtaX1V8Z1FUDWJA5uE",
+            "info": "Endorsed by your fave SEOs (check my recommendations 💁🏻‍♀️) | Written for HubSpot, Backlinko, Prowly & more. SEO copywriter | Editor | Content Strategist | Raising the World’s First B2B Baby (B2baby ™️)",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/C4E03AQEYZwdOcbXqCg/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1651328223616?e=1766016000&v=beta&t=2ancO5wn52ujIWvPLBuetStdPWYdsqbjoKY1mRi9BlA",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1763638234809,
+            "date": "2025-11-20T11:30:34.809Z",
+            "postedAgoShort": "1w",
+            "postedAgoText": "1 week ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/rachaelnicholsonseocopywriter_lol-activity-7397234902813007874-UzwE?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7397234902813007874",
+          "shareUrn": "urn:li:share:7397234902154366976",
+          "engagement": {
+            "likes": 28,
+            "comments": 9,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "ENTERTAINMENT",
+                "count": 13
+              },
+              {
+                "type": "LIKE",
+                "count": 10
+              },
+              {
+                "type": "APPRECIATION",
+                "count": 5
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7399985954868056064",
+          "linkedinUrl": "https://www.linkedin.com/posts/murali-karthikeyan-murugesan-11ab392b7_b2b-sales-modernsales-activity-7399985954868056064-SqRj",
+          "content": "B2B selling has moved far beyond demos and feature talks. Companies now look for partners who understand their challenges and guide them toward real outcomes.\n\nThe shift is clear:\n• Listen first\n• Focus on problems, not pitches\n• Work as one growth team\n• Build trust early\n\nThe teams that win today are the ones that solve, support, and stay consistent.\n\n#B2B #Sales #ModernSales #CustomerSuccess #Growth #SalesLeadership",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "murali-karthikeyan-murugesan-11ab392b7",
+            "type": "profile",
+            "name": "MURALI KARTHIKEYAN MURUGESAN",
+            "linkedinUrl": "https://www.linkedin.com/in/murali-karthikeyan-murugesan-11ab392b7?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAEwqJGYBKHHJBIBGpExlJ9DKD0FSjYKVvZg",
+            "info": "Channel Sales Head | Sales Head | Business Development Leader | Distribution & Retail Excellence | Proven Team Leadership | Strong ROI",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQEeLANYrUv0PA/profile-displayphoto-crop_800_800/B4EZh5yTJDGcAQ-/0/1754389886463?e=1766016000&v=beta&t=DgJs0uTR2QCy6Fhmu68SzmaPMMtzxSRPgphKRzjCKMw",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764294136731,
+            "date": "2025-11-28T01:42:16.731Z",
+            "postedAgoShort": "4d",
+            "postedAgoText": "4 days ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/murali-karthikeyan-murugesan-11ab392b7_b2b-sales-modernsales-activity-7399985954868056064-SqRj?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7399985954868056064",
+          "shareUrn": "urn:li:share:7399985954217803776",
+          "engagement": {
+            "likes": 5,
+            "comments": 1,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 5
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7401575892805693440",
+          "linkedinUrl": "https://www.linkedin.com/posts/parmjitsahni_im-keen-to-speak-to-manchester-based-activity-7401575892805693440-U9qi",
+          "content": "👋🏽 I'm keen to speak to Manchester-based new business B2B salespeople. \n\n🏢 My client is a series-a funded, fast-growing business, with a cool, niche SaaS solution.\n\n💼 They're looking for a Sales Development Representative to book sales qualified meetings with new prospects. \n\n💰 On offer is a 30K to 35K Basic / 10K Commission / Progression to Account Executive. \n\n📱 Get in touch to find out more!",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "parmjitsahni",
+            "type": "profile",
+            "name": "Parm Sahni 👨🏽‍💻",
+            "linkedinUrl": "https://www.linkedin.com/in/parmjitsahni?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAA3K2dQBNC_3pH_AutAis6gGKI7KyKY5TqU",
+            "info": "Director & Co-Founder at TechBuildr - Helping technology businesses scale 📈",
+            "website": "https://techbuildr.thescoop.co.uk/scott-riley/jobs/",
+            "websiteLabel": "Visit my website",
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQG8B4jhTAMhMA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1718281902924?e=1766016000&v=beta&t=qf5WfMfNPOCkg3seguHK5DZl4bmVYvaJs_Tg6ov_odY",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764673207475,
+            "date": "2025-12-02T11:00:07.475Z",
+            "postedAgoShort": "5h",
+            "postedAgoText": "5 hours ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E22AQFidVASWKFLvA/feedshare-shrink_2048_1536/B4EZreom3fKgA0-/0/1764671781943?e=1766016000&v=beta&t=f1lrb39U9DRFd7JgZo1a1VEo2nk3Qex8Un5SapE_ll8",
+              "width": 1536,
+              "height": 1024,
+              "expiresAt": 1766016000000
+            }
+          ],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/parmjitsahni_im-keen-to-speak-to-manchester-based-activity-7401575892805693440-U9qi?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7401575892805693440",
+          "shareUrn": "urn:li:share:7401569915553411072",
+          "engagement": {
+            "likes": 12,
+            "comments": 0,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 12
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7400909275255975936",
+          "linkedinUrl": "https://www.linkedin.com/posts/niloofar-niroomand_careerupdate-b2b-activity-7400909276602318849-x1jN",
+          "content": "I’m excited to share that I’ve started a new role as B2B Sales Specialist at SnappPay.\n\nحدود دو ماهه که به اسنپ‌پی پیوستم و این اتفاق، برام شروع یک فصل جدید و پرهیجان بوده. \n\nاین مدت پر از اتفاق‌های جالب بود؛ از جابه‌جایی به دفتر جدید گرفته تا روزهای پرجنب‌وجوش بلک‌فرایدی که حال‌وهوای شرکت رو کاملاً متفاوت کرده بود.\n\nخیلی زود با فضای اسنپ‌پی خو گرفتم؛ به لطف همکارهای صمیمی و مدیری که واقعاً همراه و حرفه‌ایه. هر روز حس می‌کنم علاقم به تیم و کاری که انجام می‌دیم بیشتر می‌شه.\n\nجالب اینه که یه مدت پیش قسمتی از پادکست «طبقه شانزدهم» با حضور مجید حسامی رو گوش می‌دادم که درباره اسنپ‌پی صحبت می‌کرد و خیلی برام الهام‌بخش بود. امروز خوشحالم که خودم عضوی از همین تیم هستم و می‌تونم نقشی، هر چند کوچک، در مسیر رشدش داشته باشم.\n\nدر کنار همه این‌ها، دلتنگ همکارهای خوبم در پول‌تیکت هم هستم. همکاری با اون مجموعه یکی از بهترین تجربه‌های کاری من بود و چیزهای زیادی ازش یاد گرفتم. از آقای رویایی و تمام دوستانی که مثل خانواده کنارم بودن صمیمانه ممنونم و براشون آرزوی موفقیت می‌کنم.\n\nSnappPay\nNiloufar Zarbakhsh\nReza Royaei\n\n#CareerUpdate #B2B",
+          "contentAttributes": [
+            {
+              "start": 974,
+              "length": 8,
+              "type": "COMPANY_NAME",
+              "hyperlink": "https://www.linkedin.com/company/snapppay/",
+              "textLink": null,
+              "company": {
+                "id": "69541062",
+                "name": "SnappPay",
+                "linkedinUrl": "https://www.linkedin.com/company/snapppay/"
+              }
+            },
+            {
+              "start": 983,
+              "length": 18,
+              "type": "PROFILE_MENTION",
+              "hyperlink": "https://www.linkedin.com/in/ACoAABmpbM8BVgiFVspGyLJyZnH2fMPHzCKu1z0",
+              "textLink": null,
+              "profile": {
+                "id": "ACoAABmpbM8BVgiFVspGyLJyZnH2fMPHzCKu1z0",
+                "firstName": "Niloufar",
+                "lastName": "Zarbakhsh",
+                "linkedinUrl": "https://www.linkedin.com/in/niloufar-zarbakhsh-63b227100",
+                "publicIdentifier": "niloufar-zarbakhsh-63b227100"
+              }
+            },
+            {
+              "start": 1002,
+              "length": 11,
+              "type": "PROFILE_MENTION",
+              "hyperlink": "https://www.linkedin.com/in/ACoAAAzZZnkBJ3LvKNx2hpb8PMwoxnEouLN1W6U",
+              "textLink": null,
+              "profile": {
+                "id": "ACoAAAzZZnkBJ3LvKNx2hpb8PMwoxnEouLN1W6U",
+                "firstName": "Reza",
+                "lastName": "Royaei",
+                "linkedinUrl": "https://www.linkedin.com/in/royaei",
+                "publicIdentifier": "royaei"
+              }
+            }
+          ],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "niloofar-niroomand",
+            "type": "profile",
+            "name": "Niloofar Niroomand",
+            "linkedinUrl": "https://www.linkedin.com/in/niloofar-niroomand?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAEEBDjMBdTQnJcXIMktIfLP7DwAWvztdp-g",
+            "info": "B2B Specialist | Sales Consultant | Business Development | Data-Driven & Result-Oriented",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4D03AQHT0c3GTIBbeA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1711436849877?e=1766016000&v=beta&t=eHq4aBEDz88PC1qRPsVy3yoKNEEfIKl-gXYmiQm9Z5M",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764514273466,
+            "date": "2025-11-30T14:51:13.466Z",
+            "postedAgoShort": "2d",
+            "postedAgoText": "2 days ago • Edited • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D22AQHGzk0uFqT75w/feedshare-shrink_2048_1536/B4DZrVPw3_H0Aw-/0/1764514271891?e=1766016000&v=beta&t=KCB2aw7dgsdjv5AAMm3Clb8j2CH-KB2oLJ-CZFwn5_M",
+              "width": 618,
+              "height": 372,
+              "expiresAt": 1766016000000
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D22AQHHvWeJoJx0Hw/feedshare-shrink_2048_1536/B4DZrVPw3wKIAw-/0/1764514271493?e=1766016000&v=beta&t=t_PKz-WaQFgMaYeBD2R5hrNUoloLAb20yElBJTE3JSA",
+              "width": 960,
+              "height": 1280,
+              "expiresAt": 1766016000000
+            }
+          ],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/niloofar-niroomand_careerupdate-b2b-activity-7400909276602318849-x1jN?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7400909276602318849",
+          "shareUrn": "urn:li:ugcPost:7400909275255975936",
+          "engagement": {
+            "likes": 61,
+            "comments": 14,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 52
+              },
+              {
+                "type": "APPRECIATION",
+                "count": 5
+              },
+              {
+                "type": "PRAISE",
+                "count": 3
+              },
+              {
+                "type": "EMPATHY",
+                "count": 1
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "10313350-7401570285260546049",
+          "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:groupPost:10313350-7401570285260546049",
+          "content": "🎄 Start up Founders: Read This Before You Scroll 🎄\nNo gimmick, no catch, Quanti Lead B2B is offering help for free no charge at all.\nI’m giving away :\n⭐ 1 full day per Month for 3 months of FREE B2B Outreach sales support\n(Where I build your UK outbound engine FOR YOU.) \nWhy?\nBecause pipeline is the #1 killer of early-stage SaaS…\nand I want to prove what great outbound actually looks like.\n\nWhat you get (for £0):\n🔥 Your UK ICP sharpened\n🔥 UK decision-makers sourced\n🔥 Outbound calls + outreach done for you\n🔥 Real conversations → real opportunities\n🔥 Qualified meetings booked into your calendar\n\nOne UK SaaS start-up wins this. Just one.\nWant in?\nComment “UK SaaS” or DM me with:\n ⚡ Company name\n ⚡ Your ICP\n ⚡ Your biggest sales bottleneck\nWinner announced before Christmas.\nGood luck. 🎄🚀",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "jagdish-singh-johal-809017199",
+            "type": "profile",
+            "name": "Jagdish singh Johal",
+            "linkedinUrl": "https://www.linkedin.com/in/jagdish-singh-johal-809017199?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAC50VMkBnbsAt_r-jSSX1TepHaXOEq-OMOw",
+            "info": "Working with Businesses by offering high quality B2B Telesales, Lead Gen, Telemarketing and Business Development services | SaaS | MSP | IT | Software | Media |",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQHJVvc4qwyrsg/profile-displayphoto-shrink_800_800/B4EZYlrx3HGgAk-/0/1744388956872?e=1766016000&v=beta&t=v74tcDHew1NMgabkBU8VfzVcZerBNfvWWofNtNcNGjs",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764671870532,
+            "date": "2025-12-02T10:37:50.532Z",
+            "postedAgoShort": "5h",
+            "postedAgoText": "5 hours ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/feed/update/urn:li:groupPost:10313350-7401570285260546049?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7401570285956644864?updateEntityUrn=urn%3Ali%3Afsd_update%3A%28urn%3Ali%3Aactivity%3A7401570285956644864%2CBLENDED_SEARCH_FEED%2CEMPTY%2CDEFAULT%2Cfalse%29",
+            "text": "New post in Startups, Business Owners & Entrepreneurs – Founders in HealthTech, FinTech, EdTech, Data, AI, IoT"
+          },
+          "entityId": "7401570285956644864",
+          "shareUrn": "urn:li:groupPost:10313350-7401570285260546049",
+          "engagement": {
+            "likes": 0,
+            "comments": 0,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": []
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7401560839394205696",
+          "linkedinUrl": "https://www.linkedin.com/posts/johnahearnerecruiter_salesjobs-b2bsales-areasalesmanager-activity-7401560840388104192-4iVQ",
+          "content": "Are you a B2B sales professional with experience in automotive bodyshops?\n\n\nIf so, this could be the perfect opportunity for you!\n\n\nWhat’s in it for you?\n\n\n✅ Join an industry leading manufacturer with 60+ years of expertise.\n✅ Represent a trusted brand known for quality & innovation.\n✅ Manage a Southern England territory, working with bodyshops & repair centres.\n\nWhat you’ll be doing:\n\n\n✔ Driving growth through a mix of new business & account management.\n✔ Selling a range of vehicle accident & repair equipment.\n✔ Managing sales cycles from weeks to 12+ months, with order values of £5k – £20k.\n✔ Providing hands-on product demonstrations and expert advice.\n\n\nIf you’re ambitious, technically minded, and ready to take the next step in your sales career, we’d love to hear from you!\n\n\n📩 Interested or know someone who is? Get in contact with Dave or apply below!\n\n\nhttps://ow.ly/Jnbg50WPovO\n\n\n#SalesJobs #B2BSales #AreaSalesManager",
+          "contentAttributes": [
+            {
+              "start": 870,
+              "length": 25,
+              "type": "TEXT_LINK",
+              "hyperlink": null,
+              "textLink": "https://ow.ly/Jnbg50WPovO"
+            }
+          ],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "johnahearnerecruiter",
+            "type": "profile",
+            "name": "John Ahearne",
+            "linkedinUrl": "https://www.linkedin.com/in/johnahearnerecruiter?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAAM1u7MBcHVdxb2EKiuomXD9m2j1-KzMT0I",
+            "info": "Executive Recruiter at TalentTech | Recruiting for Sales, Marketing and Engineering positions in the Technical, Technology & Healthcare markets. John@TalentTechrecruitment.com. 07817 443033",
+            "website": "https://www.linkedin.com/services/page/71406831262a998018",
+            "websiteLabel": "View my services",
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E35AQEX8zjuHaZ6bA/profile-framedphoto-shrink_800_800/B4EZrHBRW6J0Ak-/0/1764275590879?e=1765299600&v=beta&t=aTGASa2PIW1C-6TkujfEfKFthVT7PF1_UHtWurExNb0",
+              "width": 640,
+              "height": 640,
+              "expiresAt": 1765299600000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764669618462,
+            "date": "2025-12-02T10:00:18.462Z",
+            "postedAgoShort": "6h",
+            "postedAgoText": "6 hours ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "postVideo": {
+            "thumbnailUrl": "https://media.licdn.com/dms/image/v2/D4E10AQHDW6CQ6j0DTw/ads-video-thumbnail_720_1280/B4EZrefQuEKgAk-/0/1764669328641?e=1765299600&v=beta&t=8Nf4sa9DBPCqgj3wxFuo1VtB1NAbHeYpPDeZgGIYFGg",
+            "videoUrl": "https://dms.licdn.com/playlist/vid/v2/D4E10AQHDW6CQ6j0DTw/mp4-720p-30fp-crf28/B4EZrefQuEKgB4-/0/1764669329604?e=1765299600&v=beta&t=iFs-XGrmrNv8uMigFRNp39fco5N53LNLuW30LRT-mkg"
+          },
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/johnahearnerecruiter_salesjobs-b2bsales-areasalesmanager-activity-7401560840388104192-4iVQ?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7401560840388104192",
+          "shareUrn": "urn:li:ugcPost:7401560839394205696",
+          "engagement": {
+            "likes": 1,
+            "comments": 1,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 1
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7401530102662180864",
+          "linkedinUrl": "https://www.linkedin.com/posts/stephanie-holland-met_love-sales-and-networking-heres-a-role-activity-7401530102662180864-ZbXq",
+          "content": "🚀 Love sales and networking? Here’s a role you’ll want to hear about.\nI’m supporting a well-established organisation in Wolverhampton that’s growing fast and looking for a Business Development Manager to drive new memberships and build strong relationships with senior decision-makers across the region.\n\n✔️ £35k + strong commission incentive\n ✔️ 35-hour week\n ✔️ Split between office, field and events\n ✔️ Perfect for someone who thrives on winning new business\n\nIf you're confident, commercially minded and strong in B2B sales — drop me a message and I’ll share the full details.",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "stephanie-holland-met",
+            "type": "profile",
+            "name": "Stephanie Holland AIRP",
+            "linkedinUrl": "https://www.linkedin.com/in/stephanie-holland-met?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAB23FkgBeXGaG4r981Vvg1XIFDYyjSwR6uY",
+            "info": "Permanent Recruitment | Commercial, Skilled & Technical | Quality over Quantity 🌟 | Headhunting Expert | Staffing Pro in West Midlands | 10years+Recruitment Excellence | 🚀 Team Motivator & Solution-Finder",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D5603AQHj5AHmjP2Xpg/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1725461215318?e=1766016000&v=beta&t=Q_FLTHrmvd4zX9RbMyE45puKqXXPZlrQvM8lZIyHEMs",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764662290254,
+            "date": "2025-12-02T07:58:10.254Z",
+            "postedAgoShort": "8h",
+            "postedAgoText": "8 hours ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/stephanie-holland-met_love-sales-and-networking-heres-a-role-activity-7401530102662180864-ZbXq?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7401530102662180864",
+          "shareUrn": "urn:li:share:7401530101739245568",
+          "engagement": {
+            "likes": 1,
+            "comments": 0,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 1
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7398664361973686272",
+          "linkedinUrl": "https://www.linkedin.com/posts/fahad-ali-alsahafi-2238a623b_b2b-b2bsales-salesstrategy-activity-7398664361973686272-Y2Bs",
+          "content": "💼 B2B Sales in 2025 — The Strategy That Wins Deals, Not Just Leads 💼\n\nB2B selling isn’t about pushing a product…\nIt’s about solving a business problem and becoming a long-term partner 🤝\n\nHere are the essentials every B2B sales pro must master:\n\n1️⃣ Deep Client Understanding\nKnow their industry, goals, challenges, and internal decision makers.\n\n2️⃣ Value-Based Selling\nFocus on ROI, savings, and risk reduction — not features.\n\n3️⃣ Strategic Prospecting\nTarget the right companies and the real decision makers 🎯\n\n4️⃣ Personalized Pitching\nTailor your pitch to their exact pain points.\n\n5️⃣ Trust-Building Communication\nTrust > pressure in B2B.\n\n6️⃣ Multistakeholder Management\nMap influencers, blockers, and decision makers.\n\n7️⃣ Long Sales Cycle Mastery\nFollow-up, nurture, educate, add value.\n\n8️⃣ Post-Sale Success\nStrong onboarding = renewals + upsells.\n\n✨ B2B sales isn’t about closing a deal —\nIt’s about starting a partnership that lasts.\n\n#B2B #B2BSales #SalesStrategy #AccountManagement #BusinessDevelopment #EnterpriseSales\n#KSA #GCC #SaudiBusiness #SalesLeadership #Sales2025\n#المبيعات #السعودية #سوق_السعودية #قطاع_الأعمال #شركات_السعودية\n#عمل #وظائف_السعودية #قطاع_الشركات #تطوير_الأعمال #بيزنس_السعودية",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "fahad-ali-alsahafi-2238a623b",
+            "type": "profile",
+            "name": "FAHAD ALI ALSAHAFI",
+            "linkedinUrl": "https://www.linkedin.com/in/fahad-ali-alsahafi-2238a623b?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAADvBI7sB_P_N-atoeuQE-o-2vj66GMLz92M",
+            "info": "Marketing Services | Sales Services | Communication | B2B | Social Media | Purchases | B2C | B2G | Team Leader | Customer Service | Business Development | Business Management | Sales Operation |",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQG1BDI03Osevg/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1721600665498?e=1766016000&v=beta&t=dzT0JK2An7v_IB4TH2rVCM_-bAMd98rRV2PherFthcE",
+              "width": 762,
+              "height": 762,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1763979044431,
+            "date": "2025-11-24T10:10:44.431Z",
+            "postedAgoShort": "1w",
+            "postedAgoText": "1 week ago • Edited • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/fahad-ali-alsahafi-2238a623b_b2b-b2bsales-salesstrategy-activity-7398664361973686272-Y2Bs?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7398664361973686272",
+          "shareUrn": "urn:li:share:7398664359956131840",
+          "engagement": {
+            "likes": 4,
+            "comments": 4,
+            "shares": 1,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 4
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7399164246753693696",
+          "linkedinUrl": "https://www.linkedin.com/posts/cori-gordon-49062011_gratitude-b2bmarketing-b2bsales-activity-7399164246753693696-uuys",
+          "content": "In a world fueled by innovation, chaos and uncertainty, I’m taking a moment to give thanks to the people who keep showing up for each other every day.\n\nIf you think about it, we’re all out here trying to do the same thing:\n ✨ Tell clear and honest stories\n ✨ Show real value\n ✨ Move the needle for customers navigating tough, complex challenges\n\nAnd let’s be real, it is not always easy to cut through the noise. Budgets shift, priorities collide, timelines get tighter, friends get laid off, and the pressure only seems to grow. The B2B tech community continues to show up for each other with creativity, resilience, and a genuine desire to make things better.\n\nI’m grateful to be part of an industry full of people who believe in progress, partnership, and helping each other win even when the world feels messy. \n\nHere’s to the hard work, but more importantly, to the people who make it happen each day. 🙌\n\n#gratitude #b2bmarketing #b2bsales #techcommunity #thankful #marketinglife #salesleadership #community",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "cori-gordon-49062011",
+            "type": "profile",
+            "name": "Cori Gordon",
+            "linkedinUrl": "https://www.linkedin.com/in/cori-gordon-49062011?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAAAJnvKwBtJORBXtt8TW_kiMhyC0q6u2_slk",
+            "info": "VP, Growth and Revenue Initiatives",
+            "website": null,
+            "websiteLabel": null,
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQE2t8SYkqbE4w/profile-displayphoto-shrink_800_800/B4EZdks8tVH0Ag-/0/1749741194490?e=1766016000&v=beta&t=XzZ-xq97t2kgZcV7rxj_JlTey52pKU6BojEKuh7kLrA",
+              "width": 468,
+              "height": 468,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764098226250,
+            "date": "2025-11-25T19:17:06.250Z",
+            "postedAgoShort": "6d",
+            "postedAgoText": "6 days ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/cori-gordon-49062011_gratitude-b2bmarketing-b2bsales-activity-7399164246753693696-uuys?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7399164246753693696",
+          "shareUrn": "urn:li:share:7399164243654377475",
+          "engagement": {
+            "likes": 21,
+            "comments": 5,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 19
+              },
+              {
+                "type": "PRAISE",
+                "count": 1
+              },
+              {
+                "type": "EMPATHY",
+                "count": 1
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      },
+      {
+        "json": {
+          "type": "post",
+          "id": "7401608455020769281",
+          "linkedinUrl": "https://www.linkedin.com/posts/josh-sartain-3b2946208_sales-manager-activity-7401608455020769281-ezZd",
+          "content": "We are currently looking for a B2B Sales Manager to lead a sales force for the UK's leading education business for the trades sector.\r\n\r\nSalary: £75,000 | OTE: £175,000 (Uncapped)\r\nPackage Includes: Quarterly Bonus, Team Overrides, Company Car/Allowance, and Direct Mentorship.\r\nLocation: Peterborough HQ (Hybrid 3/2 split)\r\n\r\nIf you are a Sales Leader with experience managing team revenue of £3M+, reach out today!\r\n\r\nWe've got more live roles-check the website link in our bio.\r\n\r\n#Hiring #SalesManager #B2BSales #Leadership #Peterborough #ConstructionIndustry",
+          "contentAttributes": [],
+          "author": {
+            "universalName": null,
+            "publicIdentifier": "josh-sartain-3b2946208",
+            "type": "profile",
+            "name": "Josh Sartain",
+            "linkedinUrl": "https://www.linkedin.com/in/josh-sartain-3b2946208?miniProfileUrn=urn%3Ali%3Afsd_profile%3AACoAADTSGrYBHxMnyCXqdcqD4jNlDY1U7sIYSp4",
+            "info": "Structural Steel | Architectural Metalwork | Cladding | Commercial & Design",
+            "website": "https://cornerstone-projects.co.uk/latest-jobs/",
+            "websiteLabel": "Visit my website",
+            "avatar": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E03AQFDZa_St4GhDg/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1726481965456?e=1766016000&v=beta&t=k6k156WBdHPNRUaSyel2pZtgAoJm9QQxBD6rZ7-XMIY",
+              "width": 800,
+              "height": 800,
+              "expiresAt": 1766016000000
+            }
+          },
+          "postedAt": {
+            "timestamp": 1764680970912,
+            "date": "2025-12-02T13:09:30.912Z",
+            "postedAgoShort": "3h",
+            "postedAgoText": "3 hours ago • Visible to anyone on or off LinkedIn"
+          },
+          "postImages": [],
+          "article": {
+            "title": "Sales Manager",
+            "subtitle": "aplitrak.com",
+            "link": "https://www.aplitrak.com/?adid=am9zaC5zYXJ0YWluLjk0NTE1LjU0MDNAY29ybmVyc3RvbmUuYXBsaXRyYWsuY29t",
+            "linkLabel": "Open article: Sales Manager by aplitrak.com",
+            "description": null,
+            "image": {
+              "url": "https://media.licdn.com/dms/image/v2/D4E34AQG0X0rzEFF8dg/ugc-proxy-shrink_1280_800/B4EZXxsj7DHgAM-/0/1743516749011?e=1765299600&v=beta&t=GF3n8f-VqHDJot66ZKJibidHsZSroM6026zBgPPQ5HA",
+              "width": 1080,
+              "height": 563,
+              "expiresAt": 1765299600000
+            }
+          },
+          "socialContent": {
+            "hideCommentsCount": false,
+            "hideReactionsCount": false,
+            "hideSocialActivityCounts": false,
+            "hideShareAction": false,
+            "hideSendAction": false,
+            "hideRepostsCount": false,
+            "hideViewsCount": false,
+            "trustInterventionBanner": null,
+            "hideReactAction": false,
+            "hideCommentAction": false,
+            "shareUrl": "https://www.linkedin.com/posts/josh-sartain-3b2946208_sales-manager-activity-7401608455020769281-ezZd?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGF8olcBs2wHdFfeNrqtyens_SNRYob0Hic",
+            "showContributionExperience": false,
+            "showSocialDetail": true
+          },
+          "comments": [],
+          "header": {
+            "text": null
+          },
+          "entityId": "7401608455020769281",
+          "shareUrn": "urn:li:share:7401608454219390977",
+          "engagement": {
+            "likes": 4,
+            "comments": 0,
+            "shares": 0,
+            "impressions": 0,
+            "reactions": [
+              {
+                "type": "LIKE",
+                "count": 3
+              },
+              {
+                "type": "EMPATHY",
+                "count": 1
+              }
+            ]
+          },
+          "reactions": [],
+          "query": {
+            "page": "1",
+            "search": "b2b sales"
+          }
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "cd59f2a9-28af-4ae3-8299-ba0d8df9be97",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1125f8fca48ed7bcac0c6d8af755c1f4cad6a45d3f45e7600af698987d4759e5"
+  },
+  "id": "HqAo4ZnvFR80GpdR",
+  "tags": []
+}
